@@ -1,0 +1,7 @@
+{
+    "scripts": [
+        "create path (sling:OrderedFolder) /content/dam/citi-bank",
+        "create path (nt:unstructured) /content/dam/citi-bank/jcr:content",
+        "set properties on /content/dam/citi-bank/jcr:content\n  set cq:conf{String} to /conf/citi-bank\n  set jcr:title{String} to \"Citi Bank AEM Project\"\nend"
+    ]
+}
