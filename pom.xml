@@ -49,6 +49,12 @@
   </modules>
       
   <properties>
+
+    <maven.compiler.source>11</maven.compiler.source>
+
+    <maven.compiler.target>11</maven.compiler.target>
+
+    <java.version>11</java.version>
             
     <aem.host>localhost</aem.host>
             
@@ -111,6 +117,26 @@
         </configuration>
                     
       </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-toolchains-plugin</artifactId>
+        <version>3.1.0</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>toolchain</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <toolchains>
+            <jdk>
+              <version>11</version>
+            </jdk>
+          </toolchains>
+        </configuration>
+      </plugin>
                   
       <!-- Maven Source Plugin -->
                   
@@ -160,7 +186,7 @@
                                                       
                   <message>Maven must be executed with a Java 11 JRE or higher.</message>
                                                       
-                  <version>1.8.0</version>
+                  <version>[11,)</version>
                                                   
                 </requireJavaVersion>
                                             
