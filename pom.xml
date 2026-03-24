@@ -186,9 +186,9 @@
                                                 
                 <requireJavaVersion>
                                                       
-                  <message>Maven must be executed with a Java 11 JRE or higher.</message>
+                  <message>Maven must be executed with a Java 8 JRE or higher.</message>
                                                       
-                  <version>[11,)</version>
+                  <version>1.8.0</version>
                                                   
                 </requireJavaVersion>
                                             
@@ -212,9 +212,9 @@
                         
         <configuration>
                               
-          <source>11</source>
+          <source>1.8</source>
 
-          <target>11</target>
+          <target>1.8</target>
                           
         </configuration>
                     
