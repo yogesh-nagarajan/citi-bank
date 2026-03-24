@@ -118,7 +118,6 @@
                     
       </plugin>
 
-      <!-- 
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-toolchains-plugin</artifactId>
@@ -138,7 +137,6 @@
           </toolchains>
         </configuration>
       </plugin>
-      -->
                   
       <!-- Maven Source Plugin -->
                   
@@ -186,9 +184,9 @@
                                                 
                 <requireJavaVersion>
                                                       
-                  <message>Maven must be executed with a Java 8 JRE or higher.</message>
+                  <message>Maven must be executed with a Java 11 JRE or higher.</message>
                                                       
-                  <version>1.8.0</version>
+                  <version>11</version>
                                                   
                 </requireJavaVersion>
                                             
@@ -212,9 +210,9 @@
                         
         <configuration>
                               
-          <source>1.8</source>
+          <source>${maven.compiler.source}</source>
 
-          <target>1.8</target>
+          <target>${maven.compiler.target}</target>
                           
         </configuration>
                     
