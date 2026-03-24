@@ -19,8 +19,23 @@ module.exports = env => {
         plugins: [
             new HtmlWebpackPlugin({
                 template: path.resolve(__dirname, SOURCE_ROOT + '/static/index.html')
-            })
+            }),
+            {
+                apply(compiler) {
+                    compiler.hooks.afterCompile.tap('WatchHTLFiles', (compilation) => {
+                        const componentsDir = path.resolve(__dirname, '../ui.apps/src/main/content/jcr_root/apps/citi-bank/components');
+                        compilation.contextDependencies.add(componentsDir);
+                    });
+                }
+            }
         ],
+        watchOptions: {
+            poll: 1000,
+            ignored: [
+                '**/node_modules/**',
+                '**/clientlibs/**'
+            ],
+        },
         devServer: {
             proxy: [{
                 context: ['/content', '/etc.clientlibs'],
@@ -32,7 +47,8 @@ module.exports = env => {
                     warnings: false,
                 },
             },
-            watchFiles: ['src/**/*'],
+            watchFiles: ['src/**/*',
+                path.resolve(__dirname, '../ui.apps/src/main/content/jcr_root/apps/**/*.html')],
             hot: false,
             devMiddleware: {
                 writeToDisk: writeToDisk

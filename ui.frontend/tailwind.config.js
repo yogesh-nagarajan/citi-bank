@@ -3,7 +3,8 @@ module.exports = {
   content: [
   "../ui.apps/src/main/content/jcr_root/**/*.html",
   "../ui.apps/src/main/content/jcr_root/**/*.js",
-  "../ui.frontend/src/**/*.{js,ts,jsx,tsx}"
+  "../ui.frontend/src/**/*.{js,ts,jsx,tsx}",
+  "./src/**/*.{js,ts,jsx,tsx}"
   ],
   safelist: [
     "text-gold",
