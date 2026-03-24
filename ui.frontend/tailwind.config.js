@@ -8,7 +8,8 @@ module.exports = {
   safelist: [
     "text-gold",
     "bg-gold",
-    "hover:bg-gold-dark"
+    "hover:bg-gold-dark",
+    "font-citi"
   ],
   theme: {
     extend: {
@@ -19,7 +20,6 @@ module.exports = {
         slate:"#0f172a"
       },
        fontFamily: {
-        sans: ["Citi Sans Display", "Roboto", "Helvetica Neue", "sans-serif"],
         citi: ["Citi Sans Display", "Roboto", "Helvetica Neue", "sans-serif"],
       }
     }

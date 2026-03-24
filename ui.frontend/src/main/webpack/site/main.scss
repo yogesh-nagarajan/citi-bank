@@ -11,10 +11,7 @@
 
 @font-face {
   font-family: "Citi Sans Display";
-  src: url("fonts/Citi-Sans-Display-Regular.woff2") format("woff2");
+   src: url("/etc.clientlibs/citi-bank/clientlibs/clientlib-site/resources/fonts/Citi-Sans-Display-Regular.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
 } 
-body {
-  @apply font-sans;
-}
