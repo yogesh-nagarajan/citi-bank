@@ -54,8 +54,6 @@
 
     <maven.compiler.target>1.8</maven.compiler.target>
 
-    <java.version>11</java.version>
-            
     <aem.host>localhost</aem.host>
             
     <aem.port>4502</aem.port>
@@ -1045,7 +1043,7 @@ Bundle-DocURL:
                         
         <artifactId>io.wcm.testing.aem-mock.junit5</artifactId>
                         
-        <version>5.1.2</version>
+        <version>4.1.0</version>
                         
         <scope>test</scope>
                         
