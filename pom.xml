@@ -943,6 +943,15 @@ Bundle-DocURL:
       </build>
               
     </profile>
+
+
+    <profile>
+    <id>cloud</id>
+    <properties>
+      <enforcer.skip>true</enforcer.skip>
+    </properties>
+  </profile>
+
         
   </profiles>
       

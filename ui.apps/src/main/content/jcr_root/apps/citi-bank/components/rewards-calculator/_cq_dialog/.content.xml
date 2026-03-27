@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root
+    xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    xmlns:jcr="http://www.jcp.org/jcr/1.0"
+    xmlns:cq="http://www.day.com/jcr/cq/1.0"
+    xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Rewards Calculator"
+    sling:resourceType="cq/gui/components/authoring/dialog">
+
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/tabs">
+
+        <items jcr:primaryType="nt:unstructured">
+
+            <!-- ================= GENERAL TAB ================= -->
+            <general
+                jcr:primaryType="nt:unstructured"
+                jcr:title="General"
+                sling:resourceType="granite/ui/components/coral/foundation/container">
+
+                <items jcr:primaryType="nt:unstructured">
+
+                    <title
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Title"
+                        name="./title"
+                        value="Welcome Rewards"/>
+
+                    <buttonLabel
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Button Label"
+                        name="./buttonLabel"
+                        value="Start Your Wealth Journey"/>
+
+                </items>
+            </general>
+
+            <!-- ================= FUNDS TAB ================= -->
+            <funds
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Funds"
+                sling:resourceType="granite/ui/components/coral/foundation/container">
+
+                <items jcr:primaryType="nt:unstructured">
+
+                    <freshFunds
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/numberfield"
+                        fieldLabel="Fresh Funds"
+                        name="./freshFunds"
+                        value="4500000"/>
+
+                    <investAmount
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/numberfield"
+                        fieldLabel="Invest Amount"
+                        name="./investAmount"
+                        value="3700000"/>
+
+                </items>
+            </funds>
+
+            <!-- ================= OPTIONS TAB ================= -->
+            <options
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Reward Options"
+                sling:resourceType="granite/ui/components/coral/foundation/container">
+
+                <items jcr:primaryType="nt:unstructured">
+
+                    <rewardOptions
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                        composite="{Boolean}true"
+                        fieldLabel="Reward Options"
+                        name="./rewards">
+
+                        <field
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/container"
+                            name="./rewardOptions">
+
+                            <items jcr:primaryType="nt:unstructured">
+
+                                <title
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                    fieldLabel="Option Title"
+                                    name="./title"/>
+
+                                <value
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="granite/ui/components/coral/foundation/form/numberfield"
+                                    fieldLabel="Reward Value"
+                                    name="./value"/>
+
+                            </items>
+
+                        </field>
+
+                    </rewardOptions>
+
+                </items>
+            </options>
+
+            <!-- ================= TIME DEPOSIT TAB ================= -->
+            <deposit
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Time Deposit"
+                sling:resourceType="granite/ui/components/coral/foundation/container">
+
+                <items jcr:primaryType="nt:unstructured">
+
+                    <defaultDeposit
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/numberfield"
+                        fieldLabel="Default Deposit Amount"
+                        name="./defaultDeposit"
+                        value="80000"/>
+
+                    <rate6Months
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/numberfield"
+                        fieldLabel="6 Months Interest Rate (%)"
+                        name="./rate6Months"
+                        value="1.20"
+                        step="0.01"/>
+
+                    <rate3Months
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/numberfield"
+                        fieldLabel="3 Months Interest Rate (%)"
+                        name="./rate3Months"
+                        value="1.30"
+                        step="0.01"/>
+
+                </items>
+            </deposit>
+
+        </items>
+    </content>
+</jcr:root>
