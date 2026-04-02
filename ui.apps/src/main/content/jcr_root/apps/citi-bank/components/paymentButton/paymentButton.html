@@ -1,0 +1,10 @@
+<sly data-sly-use.button="com.adobe.cq.wcm.core.components.models.Button" />
+<!-- ================= CLIENTLIB ================= -->
+<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html"
+    data-sly-call="${clientlib.js @ categories='citi-bank.payment-button'}" />
+
+
+<button id="payment-button" class="p-5 bg-[#c5a46d] text-white rounded-lg font-bold hover:bg-[#b48e5a] transition duration-300">
+    ${button.text}  
+</button>
+
