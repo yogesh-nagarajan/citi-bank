@@ -43,8 +43,20 @@
                         </goals>
                         <configuration>
                             <bnd><![CDATA[
-Import-Package: !com.stripe.*,javax.annotation;version=0.0.0,*
--conditionalpackage: com.stripe.*
+Import-Package: \
+ !com.stripe.*, \
+ !com.google.gson.*, \
+ !com.google.errorprone.annotations.*, \
+ sun.misc;resolution:=optional, \
+ *
+
+Embed-Dependency: *
+Embed-Transitive: true
+
+Private-Package: \
+ com.stripe.*, \
+ com.google.gson.*
+
 -exportcontents: com.citibank.aem.core.models
 ]]></bnd>
                         </configuration>
@@ -146,6 +158,11 @@ Import-Package: !com.stripe.*,javax.annotation;version=0.0.0,*
     <groupId>com.stripe</groupId>
     <artifactId>stripe-java</artifactId>
     <version>24.16.0</version>
+</dependency>
+<dependency>
+    <groupId>com.google.code.gson</groupId>
+    <artifactId>gson</artifactId>
+    <version>2.10.1</version>
 </dependency>
     </dependencies>
 </project>

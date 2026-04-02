@@ -32,7 +32,7 @@ public class PaymentServlet extends SlingAllMethodsServlet {
 
     private static final Logger LOG = LoggerFactory.getLogger(PaymentServlet.class);
 
-    private static final String SECRET_KEY = "pk_test_51TCDK40JPHYWCP9gF0nrIrYEh6WyXEwS6OXpq5P1HYAnczGZ8Wn0lDdLs8TzKhTSb768bBBD64m7euCJHH64Hp8M00Hdl67SIG";
+    private static final String SECRET_KEY = "sk_test_51TCDK40JPHYWCP9gNZFUN5dWJKWxTUTqorPpqYDZoOCyzx8eRV47SwpCv0QMWoUtJh9QTsYC3EVWEoofWJ3faIwB0001aazwjl";
 
     @Override
     protected void doPost(SlingHttpServletRequest request, SlingHttpServletResponse response)
@@ -43,7 +43,7 @@ public class PaymentServlet extends SlingAllMethodsServlet {
         try {
 
             // ✅ 1. Get Referer
-            String referer = request.getHeader("Referer");
+            String referer = request.getParameter("Referer");
             LOG.info("Referer URL: {}", referer);
 
             // ✅ 2. Determine country
