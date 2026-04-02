@@ -43,9 +43,10 @@
                         </goals>
                         <configuration>
                             <bnd><![CDATA[
-Import-Package: javax.annotation;version=0.0.0,*
+Import-Package: !com.stripe.*,javax.annotation;version=0.0.0,*
+-conditionalpackage: com.stripe.*
 -exportcontents: com.citibank.aem.core.models
-                                ]]></bnd>
+]]></bnd>
                         </configuration>
                     </execution>
                 </executions>
@@ -141,5 +142,10 @@ Import-Package: javax.annotation;version=0.0.0,*
             <version>1.4.4</version>
             <scope>test</scope>
         </dependency>
+        <dependency>
+    <groupId>com.stripe</groupId>
+    <artifactId>stripe-java</artifactId>
+    <version>24.16.0</version>
+</dependency>
     </dependencies>
 </project>
