@@ -1,0 +1,216 @@
+<sly data-sly-use.model="com.citibank.aem.core.models.RewardsCalculatorModel"/>
+
+<div id="rewardCalc"
+     class="px-5 py-5 mx-auto space-y-6 bg-white rounded-2xl border text-black"
+     style="border-color: #B4985B;"
+     data-rate6="${model.rate6Months}"
+     data-rate3="${model.rate3Months}">
+
+    <!-- TITLE -->
+    <h2 class="text-xl font-bold" style="color: #B4985B;">
+        Welcome Rewards
+    </h2>
+
+    <!-- FRESH FUNDS -->
+    <div class="flex items-center gap-4">
+        <label class="font-semibold whitespace-nowrap">Fresh Funds</label>
+
+        <div class="flex items-center border rounded-md px-2 w-full" style="border-color: #B4985B;">
+            <span class="text-gray-600">S$</span>
+            <input type="text"
+                   id="cgfreshfunds"
+                   class="w-full border-0 pl-1 pr-3 py-2 outline-none"
+                   value="${model.freshFunds}" />
+        </div>
+    </div>
+
+    <!-- OPTIONS -->
+    
+    <div class="flex flex-col gap-3">
+    
+        <!-- Title -->
+        <p class="font-bold h-6 leading-6">Select applicable options:</p>
+
+        <!-- Options Container -->
+        <div class="flex flex-wrap gap-4">
+
+            <sly data-sly-list.option="${model.rewardOptions}">
+    
+                <label class="group border rounded-sm cursor-pointer flex items-start gap-3 p-2 w-fit min-w-[220px]
+                            border-[#B4985B] transition-all duration-200">
+
+                    <!-- Hidden Checkbox -->
+                    <input type="checkbox"
+                        class="peer rewardOption hidden"
+                        name="cgrewardsamt"
+                        value="${option.value}" />
+
+                    <!-- Custom Checkbox -->
+                    <div class="w-3 h-3 border rounded flex items-center justify-center mt-1
+                                border-[#B4985B] bg-white
+                                peer-checked:bg-[#B4985B] peer-checked:border-[#B4985B]">
+
+                        <!-- Tick -->
+                        <svg class="w-3 h-3 text-white opacity-0 peer-checked:opacity-100 transition-all duration-200"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="3"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M5 13l4 4L19 7" />
+                        </svg>
+
+                    </div>
+
+                    <!-- Content -->
+                    <div>
+                        <p class="font-medium text-sm">${option.title}</p>
+                        <p class="text-xs ">
+                            Rewards Amount : S$ ${option.value}
+                        </p>
+                    </div>
+
+                </label>
+
+            </sly>
+
+        </div>
+
+    </div>
+
+    <!-- INVEST -->
+    <div>
+        <p class="font-semibold">Invest and/or Insure</p>
+        <p class="mt-3 text-gray-600 text-sm"> 
+            Multiply your rewards and receive S$1,000 for every S$100,000 of investments and/or insurance made.
+        </p>
+        <div class="flex items-center border rounded-md px-2 mt-5" style="border-color: #B4985B;">
+            <span class="text-gray-600">S$</span>
+            <input type="text"
+                   id="cginvest"
+                   class="w-full border-0 pl-1 pr-3 py-2 outline-none"
+                   value="${model.investAmount}" />
+        </div>
+    </div>
+
+    <!-- OUTPUT -->
+    <div class="flex justify-between items-center p-5 rounded-xl font-bold text-xl bg-gray-100 text-gold">
+        <span>Welcome Rewards</span>
+        <div class="flex items-center" style="color: #B4985B;">
+            <span>S$</span>&nbsp;<span id="cgtotrewards">0</span>
+        </div>
+    </div>
+
+    <!-- DEPOSIT -->
+    <div class="p-6 rounded-xl bg-gray-100 space-y-6">
+
+        <!-- HEADER -->
+        <div>
+            <h2 class="text-lg font-bold">
+                Time Deposit Interest<sup class="text-xs">2</sup>
+            </h2>
+            <p class="text-sm text-gray-600">
+                Calculate your rewards based on your time deposit amount
+            </p>
+        </div>
+
+        <!-- RATE BLOCKS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+            
+            <div class="border-r pr-4 border-[#B4985B]">
+                <p><span class="text-[#9C7C45] font-semibold">Up to 1.40% p.a.</span> on a</p>
+                <p class="text-gray-700">Promotional 6-month SGD Time Deposit<sup>15</sup></p>
+                <p class="text-gray-500">(>S$1.5mil)</p>
+            </div>
+
+            <div class="border-r pr-4 border-[#B4985B]">
+                <p><span class="text-[#9C7C45] font-semibold">Up to 1.20% p.a.</span> on a</p>
+                <p class="text-gray-700">Promotional 6-month SGD Time Deposit<sup>15</sup></p>
+                <p class="text-gray-500">(&lt;S$1.5mil)</p>
+            </div>
+
+            <div class="border-r pr-4 border-[#B4985B]">
+                <p><span class="text-[#9C7C45] font-semibold">Up to 1.50% p.a.</span> on a</p>
+                <p class="text-gray-700">Promotional 3-month SGD Time Deposit<sup>15</sup></p>
+                <p class="text-gray-500">(>S$1.5mil)</p>
+            </div>
+
+            <div>
+                <p><span class="text-[#9C7C45] font-semibold">Up to 1.30% p.a.</span> on a</p>
+                <p class="text-gray-700">Promotional 3-month SGD Time Deposit<sup>15</sup></p>
+                <p class="text-gray-500">(&lt;S$1.5mil)</p>
+            </div>
+
+        </div>
+
+        <!-- INPUT ROW -->
+        <div class="flex flex-col sm:flex-row gap-4">
+
+            <!-- AMOUNT -->
+            <div class="flex items-center border rounded px-3 py-2 w-full bg-white"
+                style="border-color:#B4985B;">
+                <span class="text-sm text-gray-500">S$</span>
+                <input type="text"
+                    id="cgdpamnt"
+                    value="${model.defaultDeposit}"
+                    class="ml-1 w-full border-0 pl-1 outline-none text-sm"/>
+            </div>
+
+            <!-- MONTHS -->
+            <select id="cgmonths"
+                    class="border px-4 py-2 w-full rounded outline-none bg-white"
+                    style="border-color:#B4985B;">
+                <option value="3">3 months</option>
+                <option value="6">6 months</option>
+            </select>
+
+            <!-- RATE -->
+            <input type="text"
+                id="cgtdrates"
+                value="1.20% p.a."
+                readonly
+                class="bg-white rounded-full px-4 py-2 w-36 text-center text-sm font-medium text-gray-700"/>
+        </div>
+
+        <!-- INTEREST BOX -->
+        <div class="flex justify-between items-center bg-white rounded-md px-5 py-4">
+            <span class="text-[#9C7C45] font-semibold ">
+                Interest Amount:
+            </span>
+
+            <div class="flex items-center text-[#9C7C45] font-semibold text-lg">
+                <span>S$</span>&nbsp;<span id="cgtottd">0</span>
+            </div>
+        </div>
+
+        <!-- TOTAL REWARDS -->
+        <div class="flex justify-between items-center bg-[#B4985B] rounded-xl px-6 py-4 shadow-sm">
+            
+            <span class="text-white font-semibold text-lg">
+                Total Rewards:
+            </span>
+
+            <div class="text-white font-bold text-xl whitespace-nowrap text-right flex items-center justify-end">
+                <span>S$</span>&nbsp;<span id="cgtottrw">0</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    
+
+    <!-- CTA -->
+    <div class="text-center">
+        <button
+            class="border-2 border-[#9C7C45] text-[#9C7C45] px-10 py-3 rounded-md font-bold hover:bg-[#9C7C45] hover:text-white transition-all duration-300">
+            ${model.buttonLabel}
+        </button>
+    </div>
+
+</div>
+
+<!-- ================= CLIENTLIB ================= -->
+<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html"
+    data-sly-call="${clientlib.js @ categories='citibank.rewards-calculator'}" />
