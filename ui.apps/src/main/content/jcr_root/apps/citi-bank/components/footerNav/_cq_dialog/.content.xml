@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root
+    xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    xmlns:jcr="http://www.jcp.org/jcr/1.0"
+    xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    xmlns:granite="http://www.adobe.com/jcr/granite/1.0"
+    xmlns:cq="http://www.day.com/jcr/cq/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Footer"
+    sling:resourceType="cq/gui/components/authoring/dialog">
+
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/container">
+
+        <items jcr:primaryType="nt:unstructured">
+
+            <file
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="cq/gui/components/authoring/dialog/fileupload"
+                class="cq-droptarget"
+                enableNextGenDynamicMedia="{Boolean}true"
+                fieldDescription="Upload Icon Images"
+                fieldLabel="Icon for Logo"
+                fileNameParameter="./fileName"
+                fileReferenceParameter="./fileReference"
+                mimeTypes="[image/gif,image/jpeg,image/png,image/tiff,image/svg+xml]"
+                name="./file"/>
+
+            <primaryLinks
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                composite="{Boolean}true"
+                fieldLabel="Primary Links">
+
+                <field
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/container"
+                    name="./primaryLinks">
+
+                    <items jcr:primaryType="nt:unstructured">
+
+                        <title
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                            name="./title"
+                            fieldLabel="Title"/>
+
+                        <link
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                            name="./link"
+                            fieldLabel="Link"
+                            rootPath="/content"/>
+
+                        <target
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                            name="./target"
+                            text="Open in new tab"
+                            value="_blank"
+                            uncheckedValue="_self"/>
+
+                    </items>
+
+                </field>
+            </primaryLinks>
+
+            <columns
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                composite="{Boolean}true"
+                fieldLabel="Footer Columns">
+
+                <field
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/container"
+                    name="./columns">
+
+                    <items jcr:primaryType="nt:unstructured">
+
+                        <!-- COLUMN TITLE -->
+                        <columnTitle
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                            name="./title"
+                            fieldLabel="Column Title"/>
+
+                        <!-- NESTED LINKS -->
+                        <links
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                            composite="{Boolean}true"
+                            fieldLabel="Links">
+
+                            <field
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
+                                name="./links">
+
+                                <items jcr:primaryType="nt:unstructured">
+
+                                    <linkTitle
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        name="./title"
+                                        fieldLabel="Link Title"/>
+
+                                    <linkPath
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                        name="./link"
+                                        fieldLabel="Link"
+                                        rootPath="/content"/>
+
+                                    <linkTarget
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                        name="./target"
+                                        text="Open in new tab"
+                                        value="_blank"
+                                        uncheckedValue="_self"/>
+
+                                </items>
+
+                            </field>
+                        </links>
+
+                    </items>
+
+                </field>
+            </columns>
+
+            <secondaryLinks
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                composite="{Boolean}true"
+                fieldLabel="Secondary Links">
+
+                <field
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/container"
+                    name="./secondaryLinks">
+
+                    <items jcr:primaryType="nt:unstructured">
+
+                        <secondaryTitle
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                            name="./secondaryTitle"
+                            fieldLabel="Title"/>
+
+                        <secondaryLink
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                            name="./secondaryLink"
+                            fieldLabel="Link"
+                            rootPath="/content"/>
+
+                        <secondaryTarget
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                            name="./secondaryTarget"
+                            text="Open in new tab"
+                            value="_blank"
+                            uncheckedValue="_self"/>
+
+                    </items>
+
+                </field>
+            </secondaryLinks>
+
+        </items>
+
+    </content>
+</jcr:root>

@@ -12,3 +12,67 @@
 .cmp-carousel__action-text {}
 .cmp-carousel__indicators {}
 .cmp-carousel__indicator {}
+.slideCarousel {
+    .cmp-carousel__item {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    position: relative !important;
+  }
+
+  /* Remove transform applied by core JS */
+  .cmp-carousel__content {
+    transform: none !important;
+  }
+
+  /* Track */
+  .cmp-carousel__content {
+    display: flex;
+    gap: 24px;
+    padding: 20px 12px;
+    align-items: stretch;
+    scroll-behavior: smooth;
+  }
+
+  /* Each item */
+  .cmp-carousel__item {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  /* Tablet → 2 cards */
+  @media (min-width: 768px) {
+    .cmp-carousel__item {
+      width: calc(50% - 12px);
+    }
+  }
+
+  /* Desktop → 3 cards */
+  @media (min-width: 1024px) {
+    .cmp-carousel__item {
+      width: calc(33.33% - 16px);
+    }
+  }
+
+  /*  Hide ALL controls */
+  .cmp-carousel__actions,
+  .cmp-carousel__action,
+  .cmp-carousel__action--previous,
+  .cmp-carousel__action--next,
+  .cmp-carousel__action--play,
+  .cmp-carousel__action--pause,
+  .cmp-carousel__indicators {
+    display: none !important;
+  }
+  .cmp-carousel__content {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+}

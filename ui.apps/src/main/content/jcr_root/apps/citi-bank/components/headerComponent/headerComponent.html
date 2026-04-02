@@ -1,0 +1,73 @@
+<sly data-sly-use.header="com.citibank.aem.core.models.HeaderComponentModel"/>
+
+<sly data-sly-test="${header.logo}">
+
+<header class="w-full bg-gradient-to-r from-[#2f2f2f] to-[#3a3a3a] text-white">
+
+  <div class="flex items-center justify-between px-6 py-4">
+
+    <!-- LOGO -->
+    <div class="flex items-center">
+      <a href="${header.mainLink}">
+        <img src="${header.logo}"
+             alt="Citi Logo"
+             class="h-7 cursor-pointer"/>
+      </a>
+    </div>
+
+    <!-- SIGN ON -->
+    <div class="relative flex flex-col items-center">
+
+      <button onclick="toggleSignOn(event)"
+              class="flex flex-col items-center text-white text-sm">
+
+        <img src="${header.signOnImage}"
+             alt="Sign On"
+             class="w-6 h-6"/>
+
+        <span class="mt-1 text-xs">Sign On</span>
+      </button>
+
+      <!-- DROPDOWN -->
+      <div id="signOnDropdown"
+           class="hidden absolute right-0 top-full mt-2 bg-black rounded-lg shadow-xl py-2 z-50 w-[220px]">
+
+        <a href="${header.primaryLink}"
+           class="block px-5 py-3 text-white text-sm hover:bg-gray-800 transition">
+          ${header.primaryText}
+        </a>
+
+        <a href="${header.secondaryLink}"
+           class="block px-5 py-3 text-white text-sm hover:bg-gray-800 transition">
+          ${header.secondaryText}
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</header>
+
+</sly>
+
+<script>
+function toggleSignOn(event) {
+  event.stopPropagation();
+
+  const dropdown = document.getElementById("signOnDropdown");
+  if (dropdown) {
+    dropdown.classList.toggle("hidden");
+  }
+}
+
+// close when clicking outside
+document.addEventListener("click", function (e) {
+  const dropdown = document.getElementById("signOnDropdown");
+
+  if (dropdown && !e.target.closest("#signOnDropdown")) {
+    dropdown.classList.add("hidden");
+  }
+});
+</script>

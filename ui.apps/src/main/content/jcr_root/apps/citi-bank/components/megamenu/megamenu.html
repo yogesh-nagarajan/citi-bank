@@ -1,0 +1,175 @@
+<sly data-sly-use.model="com.citibank.aem.core.models.MegaMenuModel" />
+
+<!-- HEADER -->
+<div class="bg-black text-white px-6 py-3 flex items-center gap-8">
+
+    <!-- MOBILE MENU LABEL -->
+    <div class="text-lg font-semibold md:hidden">
+        Menu
+    </div>
+
+    <!-- MOBILE HAMBURGER -->
+    <button id="menuToggle" class="md:hidden text-2xl ml-auto">
+        ☰
+    </button>
+
+    <!-- DESKTOP MENU -->
+    <div class="hidden md:flex gap-8 items-center">
+
+        <sly data-sly-list.section="${model.sections}">
+
+            <div class="relative group">
+
+                <!-- MAIN MENU -->
+                <button class="hover:bg-gray-700 px-4 py-2 rounded whitespace-nowrap">
+                    ${section.mainMenu}
+                </button>
+
+                <!-- MEGA MENU -->
+                <sly data-sly-test="${section.menu || section.quick}">
+
+                    <div
+                        class="absolute left-0 top-full hidden group-hover:flex bg-black w-[700px] p-6 gap-12 shadow-lg z-50">
+
+                        <!-- LEFT: MENU -->
+                        <sly data-sly-test="${section.menu}">
+                            <div class="flex flex-col gap-3 w-1/2">
+
+                                <div data-sly-list.menuItem="${section.menu}">
+                                    <a href="${menuItem.menuLink}" target="${menuItem.menuTarget}"
+                                        class="text-white block no-underline">
+
+                                        ${menuItem.menuTitle}
+                                    </a>
+                                </div>
+
+                            </div>
+                        </sly>
+
+                        <!-- RIGHT: QUICK LINKS -->
+                        <sly data-sly-test="${section.quick}">
+
+                            <div class="flex flex-col gap-5 w-1/2">
+
+                                <!-- TITLE -->
+                                <p class="text-xs uppercase text-gray-400 tracking-wide">
+                                    QUICK LINKS
+                                </p>
+
+                                <!-- LIST -->
+                                <div class="flex flex-col gap-5">
+
+                                    <sly data-sly-list.quickItem="${section.quick}">
+
+                                        <div class="flex items-center gap-3">
+
+                                            <!-- ICON -->
+                                            <img src="${quickItem.fileReference @ context='uri'}"
+                                                alt="${quickItem.quickTitle}" class="w-6 h-6 shrink-0" />
+
+                                            <!-- TEXT -->
+                                            <a href="${quickItem.quickLink}" target="${quickItem.quickTarget}"
+                                                class="text-white text-base leading-tight no-underline">
+
+                                                ${quickItem.quickTitle}
+                                            </a>
+
+                                        </div>
+
+                                    </sly>
+
+                                </div>
+
+                            </div>
+
+                        </sly>
+
+                    </div>
+
+                </sly>
+
+            </div>
+
+        </sly>
+
+    </div>
+
+</div>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" class="hidden md:hidden flex-col bg-black text-white px-6 py-4">
+
+    <div data-sly-list.section="${model.sections}">
+
+        <!-- SECTION HEADER -->
+        <button class="w-full text-left py-3 border-b border-gray-700 mobile-section-toggle">
+            ${section.mainMenu}
+        </button>
+
+        <!-- SECTION CONTENT -->
+        <div class="hidden pl-4 py-2">
+
+            <!-- MENU LINKS -->
+            <div data-sly-list.menuItem="${section.menu}">
+                <a href="${menuItem.menuLink}" target="${menuItem.menuTarget}" class="block py-1 text-white">
+
+                    ${menuItem.menuTitle}
+                </a>
+            </div>
+
+            <!-- QUICK LINKS -->
+            <sly data-sly-test="${section.quick}">
+
+                <div class="mt-4">
+
+                    <p class="text-xs uppercase text-gray-400 mb-2">
+                        Quick Links
+                    </p>
+
+                    <div class="flex flex-col gap-3">
+
+                        <div data-sly-list.quickItem="${section.quick}" class="flex items-center gap-3">
+
+                            <img src="${quickItem.fileReference @ context='uri'}" class="w-5 h-5 shrink-0" />
+
+                            <a href="${quickItem.quickLink}" target="${quickItem.quickTarget}" class="text-white">
+
+                                ${quickItem.quickTitle}
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </sly>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- JS -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const toggleBtn = document.getElementById("menuToggle");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        // Toggle mobile menu
+        toggleBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+
+        // Accordion behavior
+        document.querySelectorAll(".mobile-section-toggle").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const content = btn.nextElementSibling;
+                content.classList.toggle("hidden");
+            });
+        });
+
+    });
+</script>

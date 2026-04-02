@@ -1,0 +1,28 @@
+<div class="
+  relative
+
+  ${properties.variation == 'black' ? 'bg-black text-white' : ''}
+  ${properties.variation == 'grey' ? 'bg-gray-200' : ''}
+  ${!properties.variation || properties.variation == 'white' ? 'bg-white' : ''}
+">
+
+  <!-- Background -->
+  <sly data-sly-test="${properties.useBgImage && properties.fileReference}">
+    <div class="absolute inset-0 z-0">
+      <img src="${properties.fileReference}" 
+           class="w-full h-full object-cover" />
+    </div>
+    <div class="absolute inset-0 bg-black/40 z-0"></div>
+  </sly>
+
+  <!-- Content Wrapper -->
+  <div class="
+    relative z-10
+    ${properties.padding == 'leftRightPadding' ? ' mx-auto px-4 lg:px-6' : ''}
+  ">
+
+    <sly data-sly-resource="${resource @ resourceType='wcm/foundation/components/responsivegrid'}"/>
+
+  </div>
+
+</div>

@@ -1,0 +1,42 @@
+<sly data-sly-use.list="com.adobe.cq.wcm.core.components.models.List"/>
+
+<nav class="bg-black text-white w-full">
+
+  <!-- TOP MENU -->
+  <ul class="flex items-center space-x-8 px-6 py-4 text-sm font-medium">
+
+    <sly data-sly-list.item="${list.items}">
+
+      <li class="relative group">
+
+        <!-- PARENT -->
+        <a href="${item.link}"
+           class="text-white hover:text-gray-300 transition px-3 py-2 block">
+          ${item.title}
+        </a>
+
+        <!-- DROPDOWN -->
+        <div class="hidden group-hover:block absolute left-0 top-full bg-black shadow-xl rounded-lg mt-2 min-w-[220px] z-50">
+
+          <div class="flex flex-col py-3">
+
+            <sly data-sly-list.child="${item.children}">
+
+              <a href="${child.link}"
+                 class="px-5 py-2 text-white text-sm hover:bg-gray-800 transition">
+                ${child.title}
+              </a>
+
+            </sly>
+
+          </div>
+
+        </div>
+
+      </li>
+
+    </sly>
+
+  </ul>
+
+</nav>

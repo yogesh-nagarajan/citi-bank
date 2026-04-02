@@ -1,0 +1,63 @@
+<sly data-sly-use.accordion="com.adobe.cq.wcm.core.components.models.Accordion" />
+
+<div class="border-t border-gray-300 bg-gray-100">
+
+    <sly data-sly-list.item="${accordion.items}">
+
+        <div class="border-b border-gray-300">
+
+            <!-- HEADER -->
+            <button
+                class="accordion-toggle w-full flex items-center justify-between px-6 py-4 text-left">
+
+                <!-- TITLE -->
+                <span class="text-sm font-medium text-yellow-700">
+                    ${item.title}
+                </span>
+
+                <!-- ARROW -->
+                <span class="accordion-icon transition-transform duration-300">
+                    ▼
+                </span>
+
+            </button>
+
+            <!-- CONTENT -->
+            <div class="accordion-content hidden px-6 pb-6 text-gray-700 text-sm leading-relaxed space-y-4">
+
+                <sly data-sly-resource="${item.name @ resourceType=item.resourceType}" />
+
+            </div>
+
+        </div>
+
+    </sly>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll(".accordion-toggle").forEach(function (btn) {
+
+        btn.addEventListener("click", function () {
+
+            const parent = btn.parentElement;
+            const content = parent.querySelector(".accordion-content");
+            const icon = btn.querySelector(".accordion-icon");
+
+            if (content) {
+                content.classList.toggle("hidden");
+            }
+
+            if (icon) {
+                icon.classList.toggle("rotate-180");
+            }
+
+        });
+
+    });
+
+});
+</script>

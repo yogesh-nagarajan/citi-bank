@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Mega Menu"
+    sling:resourceType="cq/gui/components/authoring/dialog">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/container">
+        <items jcr:primaryType="nt:unstructured">
+            <actions
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                composite="{Boolean}true"
+                fieldLabel="Mega Menu list">
+                <field
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/container"
+                    name="./actions">
+                    <items jcr:primaryType="nt:unstructured">
+                        <mainMenu
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                            fieldLabel="Main Menu Button"
+                            name="./mainMenu"/>
+                        <menu
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                            composite="{Boolean}true"
+                            fieldLabel="Child Menu list">
+                            <field
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
+                                name="./menu">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <menuTitle
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Sub Menu Title"
+                                        name="./menuTitle"/>
+                                    <menuLink
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                        fieldLabel="Sub Menu Link"
+                                        name="./menuLink"
+                                        rootPath="/content"/>
+                                    <menuTarget
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                        fieldDescription="If checked the link will be opened in a new browser tab."
+                                        name="./menuTarget"
+                                        text="\0"
+                                        uncheckedValue="_self"
+                                        value="_blank"/>
+                                </items>
+                            </field>
+                        </menu>
+                        <quick
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                            composite="{Boolean}true"
+                            fieldLabel="Quick Links">
+                            <field
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container"
+                                name="./quick">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <quickTitle
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Quick Link Title"
+                                        name="./quickTitle"/>
+                                    <quickLink
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                        fieldLabel="Quick Link"
+                                        name="./quickLink"
+                                        rootPath="/content"/>
+                                    <quickTarget
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                        fieldDescription="If checked the link will be opened in a new browser tab."
+                                        name="./quickTarget"
+                                        text="\0"
+                                        uncheckedValue="_self"
+                                        value="_blank"/>
+                                    <file
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="cq/gui/components/authoring/dialog/fileupload"
+                                        class="cq-droptarget"
+                                        enableNextGenDynamicMedia="{Boolean}true"
+                                        fieldDescription="Upload Icon Images"
+                                        fieldLabel="Quick Link Icon"
+                                        fileNameParameter="./fileName"
+                                        fileReferenceParameter="./fileReference"
+                                        mimeTypes="[image/gif,image/jpeg,image/png,image/tiff,image/svg+xml]"
+                                        name="./file"/>
+                                </items>
+                            </field>
+                        </quick>
+                    </items>
+                </field>
+            </actions>
+        </items>
+    </content>
+</jcr:root>

@@ -1,0 +1,148 @@
+<sly data-sly-use.model="com.citibank.aem.core.models.FooterModel" />
+
+<footer class="bg-black text-white px-6 md:px-12 py-10">
+
+    <!-- LOGO -->
+    <div class="mb-8">
+        <img src="${model.logo @ context='uri'}" alt="Logo" class="h-6 object-contain" />
+    </div>
+
+    <!-- DESKTOP FOOTER -->
+    <div class="hidden md:grid grid-cols-6 gap-10">
+
+        <!-- PRIMARY LINKS -->
+        <div>
+            <ul>
+                <li data-sly-repeat.link="${model.primaryLinks}" class="mb-3">
+                    <a href="${link.link}"
+                       target="${link.target}"
+                       rel="noopener noreferrer"
+                       class="font-semibold text-white hover:underline break-words focus:outline-none focus:ring-2 focus:ring-white">
+                       
+                       ${link.title}
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- COLUMNS -->
+        <sly data-sly-list.column="${model.columns}">
+            <div>
+                <h3 class="font-semibold mb-4 text-sm uppercase tracking-wide text-gray-300">
+                    ${column.title}
+                </h3>
+
+                <ul>
+                    <li data-sly-repeat.item="${column.links}" class="mb-2">
+                        <a href="${item.link}"
+                           target="${item.target}"
+                           rel="noopener noreferrer"
+                           class="text-sm text-gray-300 hover:text-white hover:underline break-words focus:outline-none focus:ring-2 focus:ring-white">
+                           
+                           ${item.title}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </sly>
+
+        <!-- SITE MAP -->
+        <sly data-sly-test="${model.secondaryLinks}">
+            <sly data-sly-set.sec="${model.secondaryLinks[0]}" />
+
+            <div class="flex items-start">
+                <a href="${sec.link}"
+                   target="${sec.target}"
+                   rel="noopener noreferrer"
+                   class="font-semibold text-white hover:underline break-words focus:outline-none focus:ring-2 focus:ring-white">
+                   
+                   ${sec.title}
+                </a>
+            </div>
+        </sly>
+
+    </div>
+
+    <!-- MOBILE FOOTER -->
+    <div class="md:hidden">
+
+        <!-- PRIMARY LINKS -->
+        <div class="mb-4 border-b border-gray-700 pb-2">
+            <div data-sly-list.link="${model.primaryLinks}">
+                <a href="${link.link}"
+                   target="${link.target}"
+                   rel="noopener noreferrer"
+                   class="block py-2 font-semibold hover:underline">
+                   
+                   ${link.title}
+                </a>
+            </div>
+        </div>
+
+        <!-- ACCORDION -->
+        <div data-sly-list.column="${model.columns}">
+            
+            <button class="w-full flex justify-between items-center py-3 border-b border-gray-700 footer-toggle focus:outline-none">
+                
+                <span class="font-semibold text-left">
+                    ${column.title}
+                </span>
+
+                <span class="arrow transition-transform duration-300">▼</span>
+            </button>
+
+            <div class="hidden pl-4 py-2 space-y-1">
+                <div data-sly-list.item="${column.links}">
+                    <a href="${item.link}"
+                       target="${item.target}"
+                       rel="noopener noreferrer"
+                       class="block py-1 text-sm text-gray-300 hover:text-white">
+                       
+                       ${item.title}
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<script>
+(function () {
+
+    function initFooterAccordion() {
+
+        const toggles = document.querySelectorAll(".footer-toggle");
+
+        if (!toggles.length) return;
+
+        toggles.forEach(btn => {
+
+            btn.addEventListener("click", function () {
+
+                const content = this.nextElementSibling;
+                const arrow = this.querySelector(".arrow");
+
+                toggles.forEach(other => {
+                    if (other !== this) {
+                        other.nextElementSibling.classList.add("hidden");
+                        const otherArrow = other.querySelector(".arrow");
+                        if (otherArrow) otherArrow.classList.remove("rotate-180");
+                    }
+                });
+
+                content.classList.toggle("hidden");
+                if (arrow) arrow.classList.toggle("rotate-180");
+
+            });
+
+        });
+
+    }
+
+    document.addEventListener("DOMContentLoaded", initFooterAccordion);
+
+})();
+</script>

@@ -1,0 +1,24 @@
+<sly data-sly-use.button="com.adobe.cq.wcm.core.components.models.Button" />
+
+<div class="
+  ${properties.variation == 'sticky' 
+    ? 'fixed bottom-6 right-6 z-50' 
+    : 'flex justify-center'}
+">
+
+  <a href="${button.link}"
+     target="${button.linkTarget}"
+     class="
+       inline-block px-6 py-3 rounded-lg font-medium transition duration-300
+
+       ${properties.variation == 'sticky' 
+         ? 'bg-[#c5a46d] text-white shadow-lg hover:opacity-90' 
+         : 'bg-black text-white hover:bg-gray-800'}
+
+     ">
+
+    ${button.text}
+
+  </a>
+
+</div>

@@ -1,0 +1,47 @@
+<div class="py-16 text-center">
+
+  <!-- IMAGE STACK -->
+  <div class="relative flex justify-center items-center mb-10">
+
+    <!-- LEFT IMAGE -->
+    <sly data-sly-test="${properties.leftImage}">
+      <img src="${properties.leftImage}" alt="${properties.leftAlt}"
+           class="hidden md:block absolute left-1/2 -translate-x-[180%] w-40 md:w-52 rounded-xl shadow-lg opacity-80" />
+    </sly>
+
+    <!-- CENTER IMAGE (MAIN) -->
+    <sly data-sly-test="${properties.centerImage}">
+      <img src="${properties.centerImage}" alt="${properties.centerAlt}"
+           class="relative z-10 w-56 md:w-80 rounded-2xl shadow-2xl" />
+    </sly>
+
+    <!-- RIGHT IMAGE -->
+    <sly data-sly-test="${properties.rightImage}">
+      <img src="${properties.rightImage}" alt="${properties.rightAlt}"
+           class="hidden md:block absolute left-1/2 translate-x-[80%] w-40 md:w-52 rounded-xl shadow-lg opacity-80" />
+    </sly>
+
+  </div>
+
+  <!-- CONTENT -->
+  <div class="max-w-2xl mx-auto px-4">
+
+    <h2 class="text-2xl md:text-3xl font-semibold mb-4">
+      ${properties.title}
+    </h2>
+
+    <div class="text-gray-600 text-base md:text-lg leading-relaxed mb-6">
+      ${properties.description @ context='html'}
+    </div>
+
+    <!-- CTA BUTTON -->
+    <sly data-sly-test="${properties.ctaLabel}">
+      <a href="${properties.ctaLink}"
+         class="inline-block bg-black text-white px-6 py-3 rounded-md font-medium hover:bg-gray-800 transition">
+        ${properties.ctaLabel}
+      </a>
+    </sly>
+
+  </div>
+
+</div>
