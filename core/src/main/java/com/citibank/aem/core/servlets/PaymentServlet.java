@@ -18,6 +18,10 @@ import com.stripe.Stripe;
 import com.stripe.model.checkout.Session;
 import com.stripe.param.checkout.SessionCreateParams;
 
+//Razorpay
+import com.razorpay.RazorpayClient;
+import com.google.gson.JsonObject;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -47,6 +51,8 @@ public class PaymentServlet extends SlingAllMethodsServlet {
             // ✅ 2. Determine country
             boolean isUS = referer != null && referer.contains("/us/");
             LOG.info("Is US Page: {}", isUS);
+
+            boolean isFR = referer != null && referer.contains("/fr/");
 
             if (isUS) {
 
@@ -106,7 +112,7 @@ public class PaymentServlet extends SlingAllMethodsServlet {
                 LOG.warn("Non-US page detected, redirecting to fallback payment");
 
                 // ❌ Other country flow
-                response.sendRedirect("https://your-other-payment.com");
+                response.sendRedirect("http://localhost:4502/content/citi-bank/us/en/not-available.html");
             }
 
         } catch (Exception e) {
