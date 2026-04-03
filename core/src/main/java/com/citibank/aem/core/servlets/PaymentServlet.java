@@ -21,18 +21,16 @@ import com.stripe.param.checkout.SessionCreateParams;
 import java.util.ArrayList;
 import java.util.List;
 
-@Component(service = Servlet.class,
-    property = {
+@Component(service = Servlet.class, property = {
         "sling.servlet.paths=/bin/paymentServlet",
         "sling.servlet.methods=POST",
         "sling.auth.requirements=-/bin/paymentServlet"
-    }
-)
+})
 public class PaymentServlet extends SlingAllMethodsServlet {
 
     private static final Logger LOG = LoggerFactory.getLogger(PaymentServlet.class);
 
-    private static final String SECRET_KEY = "sk_test_51TCDK40JPHYWCP9gNZFUN5dWJKWxTUTqorPpqYDZoOCyzx8eRV47SwpCv0QMWoUtJh9QTsYC3EVWEoofWJ3faIwB0001aazwjl";
+    private static final String SECRET_KEY = "sk_test_51THeoAPHyU5Qvk1smsgJvGh7nt1ogyL32NjVOdVB8daROqGCUtxaJ65pv8s2jyzvVlc7fKUaD1wtlO4KUj266sgz0058RfLGsq";
 
     @Override
     protected void doPost(SlingHttpServletRequest request, SlingHttpServletResponse response)
@@ -43,7 +41,7 @@ public class PaymentServlet extends SlingAllMethodsServlet {
         try {
 
             // ✅ 1. Get Referer
-            String referer = request.getParameter("Referer");
+            String referer = request.getHeader("Referer");
             LOG.info("Referer URL: {}", referer);
 
             // ✅ 2. Determine country
@@ -61,43 +59,47 @@ public class PaymentServlet extends SlingAllMethodsServlet {
                 List<SessionCreateParams.LineItem> lineItems = new ArrayList<>();
 
                 lineItems.add(
-                    SessionCreateParams.LineItem.builder()
-                        .setQuantity(1L)
-                        .setPriceData(
-                            SessionCreateParams.LineItem.PriceData.builder()
-                                .setCurrency("usd")
-                                .setUnitAmount(5000L)
-                                .setProductData(
-                                    SessionCreateParams.LineItem.PriceData.ProductData.builder()
-                                        .setName("Test Product")
-                                        .build()
-                                )
-                                .build()
-                        )
-                        .build()
-                );
+                        SessionCreateParams.LineItem.builder()
+                                .setQuantity(1L)
+                                .setPriceData(
+                                        SessionCreateParams.LineItem.PriceData.builder()
+                                                .setCurrency("usd")
+                                                .setUnitAmount(5000L)
+                                                .setProductData(
+                                                        SessionCreateParams.LineItem.PriceData.ProductData.builder()
+                                                                .setName("Test Product")
+                                                                .build())
+                                                .build())
+                                .build());
 
                 LOG.info("Line items created");
 
                 // ✅ 5. Create Stripe Session
-                SessionCreateParams params = SessionCreateParams.builder()
-                    .setMode(SessionCreateParams.Mode.PAYMENT)
-                    .setSuccessUrl("/content/citi-bank/us/en/success.html")
-                    .setCancelUrl("/content/citi-bank/us/en/failed.html")
-                    .addAllLineItem(lineItems)
-                    .build();
+                try {
+                    LOG.info("Creating params...");
 
-                LOG.info("Creating Stripe session...");
+                    SessionCreateParams params = SessionCreateParams.builder()
+                            .setMode(SessionCreateParams.Mode.PAYMENT)
+                            .setSuccessUrl("http://localhost:4502/content/citi-bank/us/en/success.html")
+                            .setCancelUrl("http://localhost:4502/content/citi-bank/us/en/failed.html")
+                            .addAllLineItem(lineItems)
+                            .build();
 
-                Session session = Session.create(params);
+                    LOG.info("Params created successfully");
+                    Session session = Session.create(params);
+                    LOG.info("Creating Stripe session...");
 
-                LOG.info("Stripe Session Created Successfully");
-                LOG.info("Session ID: {}", session.getId());
-                LOG.info("Checkout URL: {}", session.getUrl());
+                    LOG.info("Stripe Session Created Successfully");
+                    LOG.info("Session ID: {}", session.getId());
+                    LOG.info("Checkout URL: {}", session.getUrl());
 
-                // ✅ 6. Redirect
-                response.sendRedirect(session.getUrl());
-                LOG.info("Redirecting to Stripe checkout");
+                    // ✅ 6. Redirect
+                    response.sendRedirect(session.getUrl());
+                    LOG.info("Redirecting to Stripe checkout");
+
+                } catch (Exception e) {
+                    LOG.error("Error while building params", e);
+                }
 
             } else {
 
