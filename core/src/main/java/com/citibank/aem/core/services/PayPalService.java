@@ -18,7 +18,7 @@ public class PayPalService {
 
     private static final String BASE_URL = "https://api-m.sandbox.paypal.com";
 
-    // 🔹 Step 1: Get Access Token
+    // Get Access Token
     private String getAccessToken() throws Exception {
 
         URL url = new URL(BASE_URL + "/v1/oauth2/token");
@@ -56,7 +56,7 @@ public class PayPalService {
         return json.getString("access_token");
     }
 
-    // 🔹 Step 2: Create Order
+    // Create Order
     public String createOrder() throws Exception {
 
         String accessToken = getAccessToken();

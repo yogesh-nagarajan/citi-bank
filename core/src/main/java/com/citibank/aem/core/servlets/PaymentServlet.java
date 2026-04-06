@@ -2,7 +2,6 @@ package com.citibank.aem.core.servlets;
 
 import com.citibank.aem.core.services.PayPalService;
 import com.citibank.aem.core.services.StripeService;
-//import com.citibank.aem.core.services.RazorpayService;
 import com.citibank.aem.core.utils.PaymentUtils;
 
 import org.apache.sling.api.SlingHttpServletRequest;
@@ -30,9 +29,6 @@ public class PaymentServlet extends SlingAllMethodsServlet {
     @Reference
     private StripeService stripeService;
 
-    // @Reference
-    // private RazorpayService razorpayService;
-
     @Reference
     private PayPalService payPalService;
 
@@ -54,7 +50,7 @@ public class PaymentServlet extends SlingAllMethodsServlet {
 
             } else if (PaymentUtils.isFR(referer)) {
 
-                LOG.info("Routing to Razorpay Service");
+                LOG.info("Routing to PayPal Service");
                  String url = payPalService.createOrder();
                 response.sendRedirect(url);
             } else {
